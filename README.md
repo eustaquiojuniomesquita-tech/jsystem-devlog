@@ -1,5 +1,23 @@
 # jsystem-devlog
 
+## 24/12/2026, dia 9
+
+O JSystem tem um kernel. Ele é escrito em C, roda em 64 bits e me deu oi na véspera de Natal.
+
+Comecei pelo teclado. Cada tecla que eu aperto aparece na tela, o Enter abre uma linha nova com `JSystem> ` e o Backspace apaga. Na primeira versão ele apagava até o nome do sistema. Agora o código conta quantas letras eu digitei e para quando chega em zero.
+
+Isso já não ia caber por muito tempo nos 512 bytes, então dividi em dois arquivos. O `boot.asm` só lê o resto do disco e passa a vez para o `terminal.asm`. Quando testei, apareceu um "E" na tela. Achei que era normal, mas era o aviso de erro de leitura que eu tinha acabado de escrever: o `build.ps1` estava ligando o QEMU com o arquivo errado, que só tinha o setor de boot.
+
+A tecla Esc sai do terminal e leva o processador de 16 para 32 bits, e depois para 64. Dali em diante não dá mais para pedir à BIOS que escreva na tela. Tenho que colocar cada letra direto na memória de vídeo, que começa no endereço `0xb8000`.
+
+Foi nesse endereço que o kernel me pegou. Ele compilou, ligou e não mostrou nada. Eu tinha escrito `0xb800`, com um zero a menos. Coloquei o zero e apareceu em verde:
+
+`Hello from JSystem!`
+
+O próximo passo é a porta serial, para o kernel mandar mensagens para o terminal do Windows.
+
+**English summary:** JSystem now has a kernel written in C, running in 64-bit mode. It also has a small terminal that reads the keyboard, with Enter and Backspace working. The boot sector loads the rest from disk, and the Esc key takes the CPU from 16 to 32 and then 64 bits. The kernel showed nothing at first because I typed the video memory address with a zero missing. Next step: the serial port, so the kernel can send messages to the Windows terminal.
+
 ## 22/12/2026, dia 8
 
 O JSystem ligou e escreveu o próprio nome na tela.
