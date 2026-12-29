@@ -22,6 +22,8 @@ O próximo passo é a porta serial, para o kernel mandar mensagens para o termin
 
 O JSystem ligou e escreveu o próprio nome na tela.
 
+![QEMU com a palavra JSystem na tela](images/2026-12-22-jsystem.jpg)
+
 Entre o dia 1 e hoje eu só estudei C. Fiz 13 programinhas em três semanas e fui ficando com preguiça das sessões, porque o sistema não andava. No dia 17 mudei o plano: agora toda sessão constrói alguma coisa do JSystem, e eu aprendo a teoria quando preciso dela.
 
 Hoje faltou luz e só comecei às 21h17.
@@ -30,7 +32,11 @@ Quando o PC liga, a BIOS lê os primeiros 512 bytes do disco e olha se os dois �
 
 Primeiro apareceu só um J. Depois tentei colocar "JS" de uma vez e não deu, porque o registrador que eu estava usando (o `al`) guarda uma letra só. Resolvi repetindo as duas linhas que escrevem na tela. Para o nome inteiro fiz um laço: ele pega uma letra, escreve, passa para a próxima e para quando encontra um zero. Código e texto deram 26 bytes, e o resto dos 512 é quase tudo zero.
 
+![QEMU com a letra J na tela](images/2026-12-22-first-letter.jpg)
+
 Também tirei o 55 AA de propósito. O NASM montou o arquivo normalmente, mas a BIOS respondeu "not a bootable disk".
+
+![A BIOS respondendo not a bootable disk](images/2026-12-22-not-bootable.jpg)
 
 O próximo passo é ler uma tecla e mostrar na tela.
 
