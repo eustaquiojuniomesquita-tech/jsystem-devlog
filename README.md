@@ -1,5 +1,29 @@
 # jsystem-devlog
 
+## 31/12/2026, dia 10
+
+O meu kernel lê o teclado. Fechei o ano digitando nele.
+
+![QEMU com o relógio e uma frase digitada no JSystem](images/2026-12-31-keyboard.png)
+
+A noite começou pela porta serial, que manda mensagens do kernel para o terminal do Windows. Com ela eu consigo saber até onde o sistema chegou, mesmo se a tela ficar preta.
+
+Depois quebrei o kernel de propósito. Coloquei a instrução `ud2`, que existe só para ser inválida, e o PC virtual reiniciou sozinho. O processador tentou avisar do erro, não achou ninguém para atender e desistiu.
+
+Para resolver isso existe a IDT, uma tabela que diz qual função chamar em cada erro. A minha já trata três: divisão por zero, instrução inválida e page fault, que é quando o kernel mexe num endereço de memória que não está no mapa dele. Quando um deles acontece, aparece esta tela:
+
+![Tela de erro vermelha do JSystem](images/2026-12-31-error-screen.png)
+
+Na primeira versão o título ficava piscando. Nesse modo de tela, algumas cores de fundo fazem a letra piscar, e a que estava no código era uma delas.
+
+A mesma tabela serve para o relógio e o teclado. Um chip interrompe o processador 100 vezes por segundo, e com isso o kernel conta há quanto tempo está ligado. O teclado também interrompe a cada tecla, mas manda só o número dela. Quem descobre a letra é uma tabela no meu código.
+
+No caminho o kernel quase encheu os 4 KB que o boot carregava do disco. Aumentei para 16 KB.
+
+Por enquanto só saem letras minúsculas. O próximo passo são as maiúsculas, e depois vem a memória: descobrir quanta RAM o computador tem.
+
+**English summary:** My kernel can read the keyboard now. I also added serial port messages, a red error screen for three kinds of CPU errors, and a clock that counts the seconds since the system started. To test the errors, I broke the kernel on purpose with an invalid instruction. Before the error screen existed, the virtual machine just restarted without saying anything. Next steps: uppercase letters, then finding out how much RAM the computer has.
+
 ## 24/12/2026, dia 9
 
 O JSystem tem um kernel. Ele é escrito em C, roda em 64 bits e me deu oi na véspera de Natal.
